@@ -72,16 +72,16 @@
             require-prior-idle-ms = <150>;
         };
 
-        io_as_rclick {
+        il_as_rclick {
             bindings = <&mkp MB2>;
-            key-positions = <7 8>;
+            key-positions = <7 20>;
             timeout-ms = <25>;
             require-prior-idle-ms = <150>;
         };
 
-        il_as_scroll {
+        io_as_scroll {
             bindings = <&mo 5>;
-            key-positions = <7 20>;
+            key-positions = <7 8>;
             timeout-ms = <25>;
             require-prior-idle-ms = <150>;
         };
