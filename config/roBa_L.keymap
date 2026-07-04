@@ -63,7 +63,6 @@
         };
 
         // マウス操作はすべてコンボ(AML廃止)。&mkp/&mo 直接バインドなので
-        // コンボキーを押しっぱなしにすればホールド継続=クリックドラッグ/スクロール継続が可能。
         // require-prior-idle-ms: ローマ字「じ(ji)」等のタイピング中誤爆を防ぐ
         // (トラックボール移動はキー入力ではないので、トラボ操作直後のクリックは阻害しない)。
         ji_as_lclick {
@@ -73,17 +72,16 @@
             require-prior-idle-ms = <150>;
         };
 
-        il_as_rclick {
+        io_as_rclick {
             bindings = <&mkp MB2>;
-            key-positions = <7 20>;
+            key-positions = <7 8>;
             timeout-ms = <25>;
             require-prior-idle-ms = <150>;
         };
 
-        // I+O 同時でスクロールレイヤー。押している間だけ有効。
-        io_as_scroll {
+        il_as_scroll {
             bindings = <&mo 5>;
-            key-positions = <7 8>;
+            key-positions = <7 20>;
             timeout-ms = <25>;
             require-prior-idle-ms = <150>;
         };
@@ -234,8 +232,8 @@
         default_layer {
             bindings = <
 &kp Q      &kp W         &kp E  &kp R         &kp T                                                        &kp Y  &kp U  &kp I      &kp O    &kp P
-&kp A      &kp S         &kp D  &kp F         &kp G      &kp LG(LC(LEFT_ARROW))   &kp LC(TAB)              &kp H  &kp J  &kp K      &kp L    &kp MINUS
-&kp Z      &kp X         &kp C  &kp V         &kp B      &kp LG(LC(RIGHT_ARROW))  &kp LS(LC(TAB))          &kp N  &kp M  &kp COMMA  &kp DOT  &kp SLASH
+&kp A      &kp S         &kp D  &kp F         &kp G      &mkp MB1                 &kp LC(TAB)              &kp H  &kp J  &kp K      &kp L    &kp MINUS
+&kp Z      &kp X         &kp C  &kp V         &kp B      &mkp MB2                 &kp LS(LC(TAB))          &kp N  &kp M  &kp COMMA  &kp DOT  &kp SLASH
 &kp LCTRL  &kp LEFT_WIN  &mo 3  &kp LEFT_ALT  &kp SPACE  &kp LEFT_SHIFT           &mo 2                    &mo 1                             &mkp MB1
             >;
         };
