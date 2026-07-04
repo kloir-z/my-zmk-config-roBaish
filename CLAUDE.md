@@ -45,12 +45,12 @@ zephyr/module.yml                 # ZMK モジュール定義
 - 1: `Sym_Num` — 記号・数字
 - 2: `Func_Navi` — ファンクション・カーソル移動
 - 3: `Other` — メディア・Bluetooth
-- 4: `MOUSE` — オートマウスレイヤー（トラックボール移動で自動活性化）
-- 5: `SCROLL` — スクロールレイヤー
+- 4: `MOUSE` — 未使用（AML 廃止済み。削除すると SCROLL のレイヤー番号がずれるため定義のみ残置）
+- 5: `SCROLL` — スクロールレイヤー（io コンボで押している間だけ有効）
 
 **日本語キーボード変換定義**: OS設定を日本語キーボードのまま使う `JP_*` マクロが `roBa_L.keymap` 冒頭に定義されている。
 
-**オートマウスレイヤー (AML)**: トラックボール操作で MOUSE レイヤーが自動的に ON になる（`roBa_R.keymap` の `zip_temp_layer` 入力プロセッサ）。`excluded-positions` 以外のキーを押すと自動で OFF になる。`require-prior-idle-ms` でタイピング中の誤発動を防ぐ。クリック/スクロール用キー(I/O/P/K/右親指)とモディファイア(Ctrl/Win/Alt/Shift)は `excluded-positions` に入れて AML を維持する。
+**マウス操作（コンボ方式）**: オートマウスレイヤー (AML) は廃止し、マウス操作はすべてコンボで行う。ji=左クリック、il=右クリック、io=SCROLL レイヤー（いずれも `&mkp`/`&mo` 直接バインドなので押しっぱなしでドラッグ/スクロール継続が可能）。タイピング中の誤爆は各コンボの `require-prior-idle-ms` で防ぐ。右手親指(position 42)にも物理の左クリックがある。
 
 ## キーマトリクス
 
