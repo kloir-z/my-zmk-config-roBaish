@@ -35,8 +35,23 @@ config/
     Kconfig.shield                # シールド選択定義
     roBa.zmk.yml                  # ZMK シールドメタデータ
 build.yaml                        # GitHub Actions ビルドマトリクス
+tools/flash.ps1                   # UF2 ドライブ検知＋自動コピーの書き込みスクリプト
 zephyr/module.yml                 # ZMK モジュール定義
 ```
+
+## 書き込み（`tools/flash.ps1`）
+
+ブートローダー中はキーボードもトラックボールも停止するため、エクスプローラでのドラッグ&ドロップには別のマウスが必要になる。スクリプトを**先に起動しておく**と UF2 ドライブの出現を検知して自動コピーするので、人間の作業はリセット押下と USB ケーブルの抜き差しだけになる。
+
+```powershell
+.\tools\flash.ps1               # キーマップ更新（右のみ・1 ステップ）。既定
+.\tools\flash.ps1 -Target Both  # 左右フル手順（各デバイスで settings_reset → 本 FW の 4 ステップ）
+.\tools\flash.ps1 -Download     # Actions の最新成功 run から取得（要 gh auth login）
+```
+
+右だけが既定なのは、`roBa_R` がセントラル（`Kconfig.defconfig` の `SHIELD_ROBA_R` → `ZMK_SPLIT_ROLE_CENTRAL=y`）でキーマップ変更は右の書き込みだけで反映されるため。`-Target Both` は後半で右を書き込む間キーボードが完全停止するので既定で無期限に待つ（中断は Ctrl+C）。詳細は `Get-Help .\tools\flash.ps1 -Full`。
+
+なお Windows PowerShell 5.1 は BOM 無し UTF-8 の `.ps1` を ANSI として読むため、このスクリプトは **UTF-8 BOM 付き**で保存する必要がある（BOM を落とすと日本語が文字化けして構文エラーになる）。
 
 ## キーマップ構成
 
@@ -50,7 +65,7 @@ zephyr/module.yml                 # ZMK モジュール定義
 
 **日本語キーボード変換定義**: OS設定を日本語キーボードのまま使う `JP_*` マクロが `roBa_L.keymap` 冒頭に定義されている。
 
-**マウス操作（コンボ方式）**: オートマウスレイヤー (AML) は廃止し、マウス操作はすべてコンボで行う。ji=左クリック、il=右クリック、io=SCROLL レイヤー（いずれも `&mkp`/`&mo` 直接バインドなので押しっぱなしでドラッグ/スクロール継続が可能）。タイピング中の誤爆は各コンボの `require-prior-idle-ms` で防ぐ。右手親指(position 42)にも物理の左クリックがある。
+**マウス操作（コンボ方式）**: オートマウスレイヤー (AML) は廃止し、マウス操作はすべてコンボで行う。ji=左クリック、il=右クリック、io=SCROLL レイヤー（いずれも `&mkp`/`&mo` 直接バインドなので押しっぱなしでドラッグ/スクロール継続が可能）、ui=ダブルクリック（`double_click` マクロ。jk は「かな」で埋まっているため I 起点側に置いている）。タイピング中の誤爆は各コンボの `require-prior-idle-ms` で防ぐ。右手親指(position 42)にも物理の左クリックがある。
 
 ## キーマトリクス
 
