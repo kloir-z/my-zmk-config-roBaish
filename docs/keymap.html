@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>roBaish のキーマップ</title>
+<style>
+  :root {
+    --bg: #e9ecef; --ink: #20272e; --sub: #56616b; --cap: #ffffff; --edge: #b9c1c8;
+    --sym: #1f5fa8; --nav: #23754a; --etc: #9a5200; --combo: #a32f5b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "BIZ UDPGothic", "BIZ UDPゴシック", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic UI", sans-serif;
+    font-size: 16px; line-height: 1.75;
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 32px 56px; }
+  h1 { font-size: 32px; margin: 0 0 8px; line-height: 1.3; }
+  h2 { font-size: 23px; margin: 56px 0 6px; line-height: 1.4; }
+  h3 { font-size: 18px; margin: 0 0 4px; line-height: 1.5; }
+  p { margin: 0 0 8px; }
+  svg { display: block; width: 100%; height: auto; }
+  .note { color: var(--sub); font-size: 14px; }
+  .layer { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; margin-top: 28px; }
+  .combos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: 24px; }
+  .combos svg { margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0 10px; }
+  th, td { padding: 11px 4px; text-align: left; border-bottom: 1px solid var(--edge); white-space: nowrap; }
+  th { font-size: 14px; color: var(--sub); font-weight: 400; }
+  kbd {
+    display: inline-block; min-width: 28px; padding: 0 6px; text-align: center; line-height: 26px;
+    font: inherit; font-size: 15px; background: var(--cap); border: 1px solid var(--edge); border-radius: 5px;
+  }
+  td b { color: var(--combo); font-size: 19px; margin-left: 8px; }
+  @media (max-width: 800px) {
+    main { padding: 24px 14px 40px; }
+    .layer, .combos { grid-template-columns: 1fr; gap: 12px; }
+    .combos { gap: 36px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>roBaish のキーマップ</h1>
+
+  <h2>何も押していないときの配列</h2>
+  <p>色の付いた 3 つのキーを押している間、同じ色のレイヤーに切り替わります。</p>
+  <svg id="base" role="img" aria-label="基本の配列"></svg>
+
+  <h2>レイヤー</h2>
+  <p class="note">塗りつぶしたキーを押したまま使います。薄い文字のキーは、基本の配列と同じ働きです。</p>
+  <section class="layer">
+    <div><h3 style="color:var(--sym)">記号・数字</h3><p>右手の親指で押す。左手の中段と下段が数字、残りが記号。</p></div>
+    <svg id="sym" role="img" aria-label="記号・数字レイヤー"></svg>
+  </section>
+  <section class="layer">
+    <div><h3 style="color:var(--nav)">移動・F キー</h3><p>右手の親指で押す。右手の中段が矢印キー、上段がブラウザの操作、左手が F1〜F12。</p></div>
+    <svg id="nav" role="img" aria-label="移動・Fキーレイヤー"></svg>
+  </section>
+  <section class="layer">
+    <div><h3 style="color:var(--etc)">音量・Bluetooth</h3><p>左手で押す。接続先は 5 台まで登録でき、右手の上段で切り替える。</p></div>
+    <svg id="etc" role="img" aria-label="音量・Bluetoothレイヤー"></svg>
+  </section>
+
+  <h2>コンボ</h2>
+  <p>最初の 2 つの図では、赤いラベルがまたがっている 2 つのキーを同時に押します。</p>
+  <div class="combos">
+    <section>
+      <h3>左手：切り替えと編集</h3>
+      <svg id="cLeft" role="img" aria-label="左手のコンボ"></svg>
+      <p class="note">Esc を押すと、日本語入力も英数に切り替わる。<br>離れた <kbd>W</kbd> と <kbd>T</kbd> の同時押しは、ウィンドウを閉じる（Alt+F4）。</p>
+    </section>
+    <section>
+      <h3>右手：日本語入力と削除</h3>
+      <svg id="cRight" role="img" aria-label="右手のコンボ"></svg>
+      <p class="note">Delete は、斜めに並んだ <kbd>P</kbd> と <kbd>L</kbd>。</p>
+    </section>
+    <section>
+      <h3>右手：マウス</h3>
+      <svg id="cMouse" role="img" aria-label="マウスのコンボ"></svg>
+      <p class="note"><kbd>I</kbd> と、まわりのどれか 1 つを同時に押す。スクロールは押したままボールを転がす。</p>
+    </section>
+    <section>
+      <h3>右手：かっこ</h3>
+      <table>
+        <tr><th>開く</th><th>閉じる</th><th>両方を入力して間にカーソル</th></tr>
+        <tr><td><kbd>U</kbd> <kbd>O</kbd><b>[</b></td><td><kbd>I</kbd> <kbd>P</kbd><b>]</b></td><td><kbd>U</kbd> <kbd>P</kbd><b>[ ]</b></td></tr>
+        <tr><td><kbd>J</kbd> <kbd>L</kbd><b>(</b></td><td><kbd>K</kbd> <kbd>-</kbd><b>)</b></td><td><kbd>J</kbd> <kbd>-</kbd><b>( )</b></td></tr>
+        <tr><td><kbd>M</kbd> <kbd>.</kbd><b>{</b></td><td><kbd>,</kbd> <kbd>/</kbd><b>}</b></td><td></td></tr>
+      </table>
+      <p class="note">「開く」と「閉じる」は、間を 1 つ空けた 2 つのキー。</p>
+    </section>
+  </div>
+</main>
+
+<script>
+// キーの順番は config/roBa_L.keymap の bindings と同じ（0〜42）。座標は roBa.dtsi の物理配列。
+// [x, y, 回転角]。右手の親指 2 つは、左手と対称になるように右上の角を中心に回す。
+const POS = [
+  [0,37],[100,12],[200,0],[300,12],[400,24],            [800,24],[900,12],[1000,0],[1100,12],[1200,37],
+  [0,137],[100,112],[200,100],[300,112],[400,124],[500,137], [700,137],[800,124],[900,112],[1000,100],[1100,112],[1200,137],
+  [0,237],[100,212],[200,200],[300,212],[400,224],[500,237], [700,237],[800,224],[900,212],[1000,200],[1100,212],[1200,237],
+  [0,337],[100,312],[200,300],[325,337],[437,350,10],[550,387,20], [650,387,-20],[763,350,-10],[1200,337],
+];
+const SYM = 41, NAV = 40, ETC = 36;
+
+// ラベルの「|」は改行。'' はそのレイヤーで何も起きないキー、null は基本の配列と同じキー。
+const _ = null;
+const BASE = [
+  'Q','W','E','R','T',                 'Y','U','I','O','P',
+  'A','S','D','F','G','左|クリック',     '次の|タブ','H','J','K','L','-',
+  'Z','X','C','V','B','右|クリック',     '前の|タブ','N','M',',','.','/',
+  'Ctrl','Win','音量・|BT','Alt','Space','Shift', '移動・|Fキー','記号・|数字','左|クリック',
+];
+const LAYERS = {
+  sym: { hold: SYM, keys: [
+    '!','"','#','$','%',               '&',"'",'=','^','¥',
+    '1','2','3','4','5',_,             _,'+','~','|','@',':',
+    '6','7','8','9','0',_,             _,'','*','`','_',';',
+    _,_,_,_,_,_,                       _,_,_ ] },
+  nav: { hold: NAV, keys: [
+    'F1','F2','F3','F4','F5',          'タブを|閉じる','戻る','進む','前の|タブ','次の|タブ',
+    'F6','F7','F8','F9','F10',_,       _,'←','↓','↑','→','Page|Up',
+    'F11','F12','','','',_,            _,'Home','文書の|末尾','文書の|先頭','End','Page|Down',
+    _,_,_,_,_,_,                       _,_,_ ] },
+  etc: { hold: ETC, keys: [
+    '消音','音量を|下げる','音量を|上げる','','', '接続先|1','接続先|2','接続先|3','接続先|4','接続先|5',
+    '','','会議の|ミュート','スクリーン|ショット','',_, _,'','','','','',
+    '','','','','',_,                  _,'','','','','今の接続|を削除',
+    _,_,_,_,_,_,                       _,'','接続を|全削除' ] },
+};
+const COLOR = { sym: 'var(--sym)', nav: 'var(--nav)', etc: 'var(--etc)' };
+const SMALL = ['"', "'", '^', '~', '`', '_', '*'];  // 字形が小さいので大きめに描く記号
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function text(label, cx, cy, fill, size) {
+  const lines = label.length > 1 ? label.split('|') : [label];
+  const longest = Math.max(...lines.map(l => [...l].reduce((n, c) => n + (c.charCodeAt(0) > 255 ? 1 : .58), 0)));
+  const fs = size || (lines.length > 1 || longest > 2.5 ? Math.min(23, 84 / longest) : longest > 1.1 ? 28 : SMALL.includes(label) ? 50 : 36);
+  if (SMALL.includes(label)) cy += label === '_' ? -8 : 10;
+  return lines.map((l, i) =>
+    `<text x="${cx}" y="${cy + (i - (lines.length - 1) / 2) * fs * 1.15}" font-size="${fs}" fill="${fill}" text-anchor="middle" dominant-baseline="central">${esc(l)}</text>`
+  ).join('');
+}
+
+function key(i, label, { fill = 'var(--cap)', stroke = 'var(--edge)', color = 'var(--ink)', opacity = 1, body } = {}) {
+  const [x, y, r = 0] = POS[i];
+  const rot = r ? ` transform="rotate(${r} ${r > 0 ? x : x + 100} ${y})"` : '';
+  return `<g${rot} opacity="${opacity}"><rect x="${x + 4}" y="${y + 4}" width="92" height="92" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="2"/>` +
+    (body ? body(x, y) : text(label, x + 50, y + 50, color)) + '</g>';
+}
+
+function ball(faint) {
+  return `<g opacity="${faint ? .45 : 1}"><circle cx="1012" cy="402" r="80" fill="#4b5560"/>` +
+    text('トラック|ボール', 1012, 402, '#fff', 25) + '</g>';
+}
+
+function draw(id, viewBox, html) {
+  const svg = document.getElementById(id);
+  svg.setAttribute('viewBox', viewBox);
+  svg.innerHTML = html;
+}
+
+const FULL = '-2 -2 1304 526';
+const holdOf = { [SYM]: 'sym', [NAV]: 'nav', [ETC]: 'etc' };
+draw('base', FULL, BASE.map((label, i) => holdOf[i]
+  ? key(i, label, { fill: COLOR[holdOf[i]], stroke: COLOR[holdOf[i]], color: '#fff' })
+  : key(i, label)).join('') + ball());
+
+for (const [id, { hold, keys }] of Object.entries(LAYERS)) {
+  draw(id, FULL, keys.map((label, i) => {
+    if (i === hold) return key(i, '押した|まま', { fill: COLOR[id], stroke: COLOR[id], color: '#fff' });
+    if (label === null) return key(i, BASE[i], { fill: 'none', color: '#6b757e' });
+    if (label === '') return key(i, '', { fill: 'none', opacity: .5 });
+    return key(i, label, { color: COLOR[id], stroke: COLOR[id] });
+  }).join('') + ball(true));
+}
+
+// コンボの図：片手の文字キー 15 個だけを描く
+const LEFT = [0,1,2,3,4,10,11,12,13,14,22,23,24,25,26];
+const RIGHT = [5,6,7,8,9,17,18,19,20,21,29,30,31,32,33];
+const letters = (ids, dy) => ids.map(i => key(i, '', { body: (x, y) => text(BASE[i], x + 50, y + dy, 'var(--ink)', 30) })).join('');
+function pill(a, b, label, dy) {
+  const cx = (POS[a][0] + POS[b][0]) / 2 + 50, cy = (POS[a][1] + POS[b][1]) / 2 + dy;
+  const w = [...label].reduce((n, c) => n + (c.charCodeAt(0) > 255 ? 20 : 12.5), 0) + 18;
+  return `<rect x="${cx - w / 2}" y="${cy - 16}" width="${w}" height="32" rx="7" fill="var(--combo)"/>` + text(label, cx, cy, '#fff', 20);
+}
+draw('cLeft', '-2 -12 504 352', letters(LEFT, 32) + [
+  [0,1,'Esc'],[1,2,'ウィンドウ一覧'],[11,12,'Tab'],[12,13,'英数'],
+  [22,23,'元に戻す'],[23,24,'切り取り'],[24,25,'コピー'],[25,26,'貼り付け'],
+].map(([a, b, l]) => pill(a, b, l, 72)).join(''));
+draw('cRight', '798 -12 504 352', letters(RIGHT, 52) +
+  pill(8, 9, 'BackSpace', 4) + pill(9, 20, 'Delete', 50) + pill(18, 19, 'かな', 82) + pill(19, 20, 'Enter', 82));
+
+const MOUSE = { 6: 'ダブル|クリック', 8: 'スクロール', 18: '左|クリック', 20: '右|クリック' };
+draw('cMouse', '798 -12 504 352', RIGHT.map(i => {
+  if (i === 7) return key(i, 'I', { fill: 'var(--combo)', stroke: 'var(--combo)', color: '#fff' });
+  if (MOUSE[i]) return key(i, '', { stroke: 'var(--combo)', body: (x, y) =>
+    text(BASE[i], x + 50, y + 24, 'var(--ink)', 26) + text(MOUSE[i], x + 50, y + 63, 'var(--combo)', MOUSE[i].includes('|') ? 20 : 17) });
+  return key(i, BASE[i], { fill: 'none', color: '#6b757e' });
+}).join(''));
+</script>
+</body>
+</html>
